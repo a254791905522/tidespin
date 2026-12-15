@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07182c">
+    <meta name="description" content="Privacy notice for Tidespin: Water Fish Puzzle version 1.0. Play is offline, tilt turns the room on the device, and the App Store label says data is not collected.">
+    <title>Privacy Notice — Tidespin: Water Fish Puzzle</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2344'/%3E%3Crect x='16' y='16' width='32' height='32' fill='%232ec4c0' transform='rotate(20 32 32)'/%3E%3Crect x='28' y='30' width='16' height='8' fill='%23f09a3a'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --abyss: #07141f;
+            --deep: #0b1e33;
+            --navy: #10283f;
+            --tide: #0f4c55;
+            --aqua: #2ec4c0;
+            --foam: #d7fff8;
+            --mist: #b7e4e0;
+            --fish: #f09a3a;
+            --ink: #102430;
+            --line: rgba(126, 239, 232, 0.28);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Century Gothic", Futura, "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--foam);
+            background:
+                radial-gradient(circle at 18% 0%, rgba(46, 196, 192, 0.16), transparent 42%),
+                radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.35) 1px, transparent 1.6px),
+                linear-gradient(180deg, #0c2740 0%, #07141f 42%, #042028 100%);
+            line-height: 1.7;
+            min-height: 100vh;
+            color-scheme: dark;
+        }
+
+        body::before {
+            content: "";
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(126, 239, 232, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(126, 239, 232, 0.03) 1px, transparent 1px);
+            background-size: 8px 8px;
+            z-index: 0;
+        }
+
+        body > * { position: relative; z-index: 1; }
+
+        ::selection { background: var(--aqua); color: var(--abyss); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--fish);
+            color: var(--ink);
+            padding: 8px 12px;
+            z-index: 40;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(7, 20, 36, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 3px solid var(--aqua);
+        }
+
+        .nav {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foam);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            min-width: 0;
+        }
+
+        .brand svg { width: 40px; height: 40px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 700;
+        }
+
+        .nav-links a { color: var(--foam); text-decoration: none; }
+        .nav-links a:hover { color: var(--aqua); }
+        .nav-links a[aria-current="page"] { color: var(--aqua); }
+
+        .store {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--fish);
+            color: #1a1208 !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border: 3px solid #1a1208;
+            box-shadow: 4px 4px 0 #041820;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .store:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 #041820; }
+        .store:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #041820; }
+
+        .mast {
+            padding: 42px 22px 28px;
+        }
+
+        .mast-inner { max-width: 980px; margin: 0 auto; }
+
+        .eyebrow {
+            color: var(--fish);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1, h2 { font-weight: 800; letter-spacing: -0.03em; }
+
+        h1 {
+            font-size: clamp(2.1rem, 5vw, 3.5rem);
+            line-height: 1.02;
+            color: var(--foam);
+            max-width: 16ch;
+            margin-bottom: 12px;
+        }
+
+        .deck { max-width: 40rem; color: var(--mist); font-size: 1.06rem; }
+
+        .dated {
+            margin-top: 16px;
+            display: inline-block;
+            border: 2px solid var(--aqua);
+            color: var(--foam);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 6px 12px;
+        }
+
+        main { max-width: 980px; margin: 0 auto; padding: 8px 22px 64px; }
+
+        .sonar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 2px solid var(--aqua);
+            border-bottom: 2px solid var(--line);
+            margin: 22px 0 8px;
+        }
+
+        .sonar div { padding: 12px 10px 14px; min-width: 0; }
+
+        .sonar b {
+            display: block;
+            color: #7eefe8;
+            font-size: 0.98rem;
+        }
+
+        .sonar span {
+            display: block;
+            color: var(--mist);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .log {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-top: 22px;
+        }
+
+        .gauge {
+            position: sticky;
+            top: 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 8px;
+        }
+
+        .gauge a {
+            color: var(--mist);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 6px 8px;
+            border-left: 3px solid rgba(46, 196, 192, 0.35);
+        }
+
+        .gauge a:hover { color: var(--foam); border-left-color: var(--fish); }
+
+        .chamber {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 8px 16px;
+            padding: 26px 0 8px;
+            border-top: 1px solid var(--line);
+            scroll-margin-top: 84px;
+        }
+
+        .mark {
+            font-weight: 800;
+            color: var(--fish);
+            letter-spacing: 0.08em;
+            padding-top: 6px;
+        }
+
+        .mark span {
+            display: block;
+            width: 100%;
+            height: 8px;
+            margin-top: 8px;
+            background: #12384a;
+            position: relative;
+        }
+
+        .mark span i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(#5ee0d8, #147e86);
+        }
+
+        h2 {
+            font-size: 1.55rem;
+            line-height: 1.15;
+            color: var(--foam);
+            margin-bottom: 8px;
+        }
+
+        .chamber p { color: var(--mist); margin-bottom: 12px; max-width: 68ch; }
+
+        .chamber a { color: #9cf3ec; font-weight: 800; }
+
+        .sheet {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4px 0 14px;
+            max-width: 640px;
+        }
+
+        .sheet th, .sheet td {
+            text-align: left;
+            vertical-align: top;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--line);
+            color: var(--mist);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .sheet th {
+            color: var(--fish);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            width: 34%;
+        }
+
+        .endpiece {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 2px solid var(--aqua);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .back {
+            color: var(--foam);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(215, 255, 248, 0.55);
+        }
+
+        .wave {
+            height: 18px;
+            background: repeating-linear-gradient(90deg,
+                #1aa8a4 0 10px,
+                #0e6e78 10px 14px,
+                #f09a3a 14px 18px,
+                #0e6e78 18px 28px,
+                transparent 28px 36px);
+        }
+
+        footer {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(215, 255, 248, 0.75);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        footer a { color: var(--foam); text-decoration: none; font-weight: 800; }
+        footer a:hover { color: var(--aqua); }
+
+        a:focus-visible, .store:focus-visible {
+            outline: 3px solid var(--fish);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 800px) {
+            .sonar { grid-template-columns: 1fr 1fr; }
+            .log { grid-template-columns: 1fr; }
+            .gauge {
+                position: static;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 4px 0;
+                padding-bottom: 8px;
+            }
+            .gauge a {
+                border-left: 0;
+                border-bottom: 3px solid rgba(46, 196, 192, 0.35);
+            }
+            .nav-links .quiet { display: none; }
+            .nav, .mast, main, footer { padding-left: 16px; padding-right: 16px; }
+            .nav { gap: 8px; }
+            .brand { font-size: 0.95rem; }
+            .brand svg { width: 34px; height: 34px; }
+            .nav .store { padding: 8px 12px; font-size: 0.82rem; }
+            .chamber { grid-template-columns: 1fr; }
+            h1 { overflow-wrap: anywhere; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="12" fill="#0b2344"/>
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#7eefe8" stroke-width="2" stroke-dasharray="3 3"/>
+                    <g transform="rotate(20 32 32)">
+                        <rect x="16" y="16" width="32" height="32" fill="#2ec4c0" stroke="#06283a" stroke-width="2"/>
+                        <rect x="16" y="31" width="32" height="4" fill="#178f96"/>
+                        <rect x="22" y="27" width="5" height="8" fill="#c56a22"/>
+                        <rect x="26" y="25" width="16" height="12" fill="#f09a3a"/>
+                        <rect x="28" y="33" width="10" height="4" fill="#f6c98a"/>
+                        <rect x="36" y="28" width="4" height="4" fill="#102033"/>
+                        <rect x="37" y="29" width="2" height="2" fill="#f4fffd"/>
+                    </g>
+                    <path d="M49 13l6 3.5-6 3.5z" fill="#7eefe8"/>
+                    <path d="M15 44l-6-3.5 6-3.5z" fill="#7eefe8"/>
+                </svg>
+                Tidespin
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="index.html#room">Rooms</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="store" href="https://apps.apple.com/us/app/tidespin-water-fish-puzzle/id6846739278?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="mast">
+        <div class="mast-inner">
+            <p class="eyebrow">Privacy notice · Version 1.0</p>
+            <h1>Your puzzles stay on the device.</h1>
+            <p class="deck">Tidespin: Water Fish Puzzle is an offline pixel-art puzzle. You rotate a flooded room, water falls, and a fish swims only where the water is. This notice says what version 1.0 keeps on the iPhone or iPad, what a tilt is for, and what the App Store privacy label already states.</p>
+            <p class="dated"><time datetime="2026-12-15">15 December 2026</time> · Version 1.0</p>
+        </div>
+    </section>
+
+    <main id="content">
+        <div class="sonar" aria-label="Practices described for version 1.0">
+            <div><b>Offline</b><span>No connection required</span></div>
+            <div><b>On device</b><span>Rooms stay local</span></div>
+            <div><b>No account</b><span>No player profile</span></div>
+            <div><b>Label</b><span>Data Not Collected</span></div>
+        </div>
+
+        <div class="log">
+            <nav class="gauge" aria-label="On this page">
+                <a href="#notice">Notice</a>
+                <a href="#device">Device</a>
+                <a href="#turn">Turn</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#label">Label</a>
+                <a href="#children">Children</a>
+                <a href="#outside">Outside</a>
+                <a href="#later">Later</a>
+            </nav>
+
+            <div>
+                <section class="chamber" id="notice">
+                    <p class="mark">01<span><i style="width:18%"></i></span></p>
+                    <div>
+                        <h2>This notice</h2>
+                        <p>This page covers Tidespin: Water Fish Puzzle, version 1.0, and the two static pages that introduce it. The copyright line on the App Store listing is LOOWZ. These pages use that name for the publisher. They give the game’s title and the store link. They leave out a street address, a personal email, and any other website.</p>
+                        <p>The date above belongs to this text. The English store listing and this English notice describe the same build: a free puzzle, rated 4+, about 113.5 MB, for iOS 15 or later.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="device">
+                    <p class="mark">02<span><i style="width:46%"></i></span></p>
+                    <div>
+                        <h2>Rooms kept on the device</h2>
+                        <p>Tidespin is built to be played with the network off. Version 1.0 does not open with a sign-in. It does not ask for a name, an email address, a photo, a contact list, or a location before the first turn.</p>
+                        <p>Close the app and the flooded rooms can still be there when you come back. Cleared levels among the twenty-five, the hidden bonus after you find it, and your place in the Tide Hall can remain in the app’s own storage on that iPhone or iPad. That memory is the device’s copy. The publisher does not keep a player profile of it.</p>
+                        <table class="sheet">
+                            <tbody>
+                                <tr>
+                                    <th>On the device</th>
+                                    <td>Puzzle progress the app remembers between sessions, including rooms you have cleared and where you are in the Tide Hall.</td>
+                                </tr>
+                                <tr>
+                                    <th>During a room</th>
+                                    <td>The current pour, an undo step, a restart, and a hint shown on the glass. These are controls for the puzzle in front of you.</td>
+                                </tr>
+                                <tr>
+                                    <th>Asked of you</th>
+                                    <td>Nothing for an account. Version 1.0 does not collect a name, email, photo, contacts, or precise location.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="chamber" id="turn">
+                    <p class="mark">03<span><i style="width:62%"></i></span></p>
+                    <div>
+                        <h2>How a turn is read</h2>
+                        <p>Tilt Tide uses the angle of the iPhone or iPad so the flooded room can rotate in your hands. Water then falls toward the new down. The on-screen rotate buttons make that same turn if you leave the device still. A joystick moves the fish while it is in the water.</p>
+                        <p>Hints draw the next step on the screen, such as swimming up one cell or turning the room left or right. Undo and restart are available as often as you need them. Version 1.0 is not described as recording the room with a microphone, using the camera, or sending a history of tilts to the publisher. The motion is there so the palace can turn while you play.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="rooms">
+                    <p class="mark">04<span><i style="width:74%"></i></span></p>
+                    <div>
+                        <h2>Palaces, with no shop attached</h2>
+                        <p>The listing describes 25 handcrafted levels across five flooded palaces, one hidden bonus level, and the Tide Hall, a rotating hub that is itself a puzzle. Pieces in those rooms include sponges, spikes, portals, one-way valves, timed buttons, crates, and water bridges. A timed button is a piece inside a room. The same listing says the game has no timers, no ads, and can be played fully offline.</p>
+                        <p>Clearing a palace is play on the device. The store text does not describe a currency or a shop. Game Center is not enabled for this listing. There is no Tidespin account to level, gift, or sign out of.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="label">
+                    <p class="mark">05<span><i style="width:40%"></i></span></p>
+                    <div>
+                        <h2>The App Store label</h2>
+                        <p>The privacy section on the App Store states that the developer does not collect data from this app. Apple shows that statement as “Data Not Collected” and notes that Apple has not verified the indication.</p>
+                        <p>This notice is written to match that label and the feature text for version 1.0. It names no advertising network, no analytics company, and no game server, because this version is not described as using one. A later build that adds any of those needs a replacement page. If the label on the build you installed and this page ever disagree, the label on that build is the statement attached to the software, and this page should be brought back in line with it.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="children">
+                    <p class="mark">06<span><i style="width:28%"></i></span></p>
+                    <div>
+                        <h2>Younger players</h2>
+                        <p>Apple rates Tidespin 4+. A child can move through the rooms without typing a name, a birthday, a school, or a parent’s email. The store description says the game shows no ads. The publisher does not knowingly ask a child for personal information through version 1.0, because the game does not ask anyone for that information.</p>
+                        <p>A parent who wants the game gone can delete it from the device. Screen Time and Family Sharing are Apple’s controls for that choice, and they stay under Apple’s terms.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="outside">
+                    <p class="mark">07<span><i style="width:86%"></i></span></p>
+                    <div>
+                        <h2>Install, backup, and this site</h2>
+                        <p>Installing, updating, and restoring Tidespin happen through the App Store. The listing is free. Questions about an Apple ID, a receipt, or a refund go to Apple. The publisher is not described as taking a payment card for a shop inside version 1.0.</p>
+                        <p>If you back the device up with Apple, that backup can include the app’s local data, such as rooms the app has remembered. The backup is Apple’s, under Apple’s privacy policy. The publisher does not read it and does not keep a second copy of your palaces. Apple may process the download and a backup on Apple’s systems, including outside your country.</p>
+                        <p>The introduction and this notice are static files. There is no message form and no script that uploads a room, a hint, or a tilt. Opening them does not submit a game. The host that delivers the files may keep an ordinary connection log of the request. This notice does not set a retention period for logs a host controls. Tidespin does not post your puzzles to this website. A host may answer a page request from outside your country. The game itself is described as playable offline and is not described as sending play data abroad.</p>
+                    </div>
+                </section>
+
+                <section class="chamber" id="later">
+                    <p class="mark">08<span><i style="width:100%"></i></span></p>
+                    <div>
+                        <h2>Deletion, requests, and the next version</h2>
+                        <p>Delete Tidespin on the iPhone or iPad when you want that install gone. The system removes the app’s local data in the ordinary way, including rooms it had remembered and a puzzle you were mid-turn on. Version 1.0 has no publisher account to close and no separate cloud save described on the store page. An Apple backup and the App Store’s own records remain with Apple.</p>
+                        <p>Access, correction, and deletion rights apply to personal data a publisher actually holds. Version 1.0 is described as keeping play on the device and as collecting no data for the publisher to look up, export, or correct from a server. Where a law such as the GDPR applies, it applies to personal data a controller has. A message about this game does not erase an Apple device backup. This notice does not set out a legal basis for advertising or analytics, because this version is not described as running either. If a future build adds a pipeline, the new notice will say why.</p>
+                        <p>If a later version starts collecting data, showing ads, opening accounts, or requiring a connection, this page will be replaced and the date will move with it. Read the App Store privacy label for the build on your device when you want the statement attached to that exact version.</p>
+                        <p>Questions about this notice can go through the support route on the App Store product page: <a href="https://apps.apple.com/us/app/tidespin-water-fish-puzzle/id6846739278?uo=4">Tidespin: Water Fish Puzzle</a>. Leave the Apple ID password out of that message. Tidespin has no account password to send.</p>
+                    </div>
+                </section>
+
+                <div class="endpiece">
+                    <a class="back" href="index.html">Back to the palaces</a>
+                    <a class="store" href="https://apps.apple.com/us/app/tidespin-water-fish-puzzle/id6846739278?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="wave" aria-hidden="true"></div>
+    <footer>
+        <span>Tidespin: Water Fish Puzzle</span>
+        <span>© LOOWZ</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>
